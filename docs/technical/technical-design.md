@@ -2,7 +2,11 @@
 
 <!-- This is a structured stub. Fill it in as the architecture takes shape.
      The agents (developer, reviewer, tester) read this before any backend or
-     architecture work — an empty section is a signal to flag, not to invent. -->
+     architecture work — an empty section is a signal to flag, not to invent.
+
+     Guided walkthrough: open Claude Code and say
+     "Read docs/technical/technical-design-interview.md and interview me."
+     (best run after the PRD exists — see docs/prd/). -->
 
 ## Overview
 
