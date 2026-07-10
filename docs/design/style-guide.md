@@ -2,7 +2,12 @@
 
 <!-- This is a structured stub. Fill it in (or have Claude fill it in during
      SETUP.md bootstrap) before doing any UI work. Until it has real tokens,
-     the ui-agent is instructed to stop and flag rather than invent design. -->
+     the ui-agent is instructed to stop and flag rather than invent design.
+
+     Guided walkthrough (no design skills needed): open Claude Code and say
+     "Read docs/design/style-guide-interview.md and interview me."
+     It turns a mood into a palette + type pairing and wires the tokens into
+     Tailwind, CLAUDE.md, and the ui-agent. -->
 
 > One line describing the visual inspiration / mood of the product.
 
