@@ -101,6 +101,11 @@ the slug (match case-insensitively; `myapp API` → "<Name> API" where prose).
 
 ## Phase 3 — Verify
 
+0. If `backend/.env` or `frontend/.env.local` exist (created by a pre-bootstrap
+   `scripts/dev-up.sh` run — they're gitignored, so greps and the inventory
+   miss them), delete them; the next dev-up run regenerates both with the new
+   names. Likewise `docker compose down -v` if the Postgres volume was created
+   pre-rename, so initdb re-creates the databases under the new slug.
 1. Re-run installs so lockfiles pick up the renamed package names:
    `npm install` (root), `cd frontend && npm install`.
 2. Backend gates (needs Docker running; `docker compose up -d db` first):
@@ -113,11 +118,13 @@ the slug (match case-insensitively; `myapp API` → "<Name> API" where prose).
 4. **Exit contract** — all three must come back empty (excluding
    `node_modules`, `.venv`, `dist`, `.git`):
    ```
-   grep -rn '{{' --exclude-dir={node_modules,.venv,dist,.git} .
+   grep -rnE '\{\{[A-Za-z_-]+\}\}' --exclude-dir={node_modules,.venv,dist,.git} .
    grep -rn 'BOOTSTRAP' --exclude-dir={node_modules,.venv,dist,.git} .
    grep -rni 'myapp' --exclude-dir={node_modules,.venv,dist,.git} .
    ```
-   (If the slug itself contains "myapp", adjust the last grep accordingly.)
+   (The first pattern deliberately doesn't match GitHub Actions `${{ … }}`
+   expressions — those contain spaces and belong there. If the slug itself
+   contains "myapp", adjust the last grep accordingly.)
 
 ## Phase 4 — Cleanup
 
