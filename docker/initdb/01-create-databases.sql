@@ -1,0 +1,13 @@
+-- Runs automatically the first time the Postgres container initializes an empty
+-- data directory (Postgres executes every *.sql / *.sh in /docker-entrypoint-initdb.d).
+--
+-- The application database (myapp) is created by POSTGRES_DB. This adds the
+-- throwaway database the backend test suite expects: tests/conftest.py builds
+-- the schema via create_all against myapp_test, so it must already exist.
+--
+-- Owned by POSTGRES_USER (myapp) since the init scripts run as that role.
+--
+-- Gotcha: these scripts run ONLY on first init of an empty data volume. If you
+-- change database names later, `docker compose down -v` to drop the stale
+-- volume, or the old names/schema linger and drift from the code.
+CREATE DATABASE myapp_test;
