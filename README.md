@@ -47,6 +47,13 @@ offers to install the first two if missing.
   audits. Needs zero secrets.
 - **`docs/`** taxonomy — design / technical / prd / discovery / qa / security,
   each stub explaining what belongs there, plus feature-flag conventions.
+- **Guided foundation interviews** — three interview-style walkthroughs Claude
+  runs with you after bootstrap to create your **PRD**
+  (`docs/prd/prd-interview.md`), **technical design**
+  (`docs/technical/technical-design-interview.md`), and **design system**
+  (`docs/design/style-guide-interview.md` — mood in, enforced palette/type
+  tokens out, wired into Tailwind and the agents). Each deletes itself once
+  its document exists.
 - **`examples/deploy-digitalocean/`** — a complete, inert reference deploy
   (staging on a Droplet, production on App Platform, approval-gated) to adapt
   or replace.

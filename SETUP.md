@@ -60,6 +60,8 @@ Ask the user (one batch, confirm the answers back before proceeding):
    - **Not yet** — leave docs/design/style-guide.md as a stub; rewrite the
      `BOOTSTRAP:design-tokens` blocks in CLAUDE.md and ui-agent.md to say the
      style guide is not yet written and UI work must be flagged first.
+     (Deferring is a fine choice — there's a guided walkthrough for later:
+     `docs/design/style-guide-interview.md`, offered in Phase 5.)
 7. **License holder** — name for the MIT LICENSE copyright line (or a different
    license; replace LICENSE accordingly).
 
@@ -140,6 +142,23 @@ the slug (match case-insensitively; `myapp API` → "<Name> API" where prose).
 4. If using develop+main: `git checkout -b develop` and push both branches.
    Remind the user to configure branch protection — the checklist is in
    `docs/ci-cd.md` (protection settings do not travel with a template).
-5. Suggest next steps: fill in `docs/technical/technical-design.md` and
-   `docs/prd/`, write the style guide if deferred, and start the first feature
-   branch.
+## Phase 5 — Foundation documents (offer, don't force)
+
+The repo now runs, but three foundation docs are still stubs — and the agents
+treat empty stubs as "stop and flag", so filling them in unlocks real feature
+work. Each has a guided, interview-style walkthrough that survives this file's
+deletion; offer to run them now, in this order (each builds on the last):
+
+1. **PRD** — `Read docs/prd/prd-interview.md and interview me.`
+   (~20 min: problem, users, core loop, MVP scope, non-goals, success signals.)
+2. **Technical design** — `Read docs/technical/technical-design-interview.md
+   and interview me.` (Claude derives a data model / auth / API proposal from
+   the PRD and confirms the open decisions.)
+3. **Design system** — `Read docs/design/style-guide-interview.md and
+   interview me.` (Turns a mood into a palette + type pairing, wired into
+   Tailwind, CLAUDE.md, and the ui-agent — no design skills needed.)
+
+"Later" is a valid answer for any of them; each interview file explains how to
+start it in a fresh session, and each deletes itself once its document exists.
+If the user is done for now, suggest starting the first feature branch when
+they return.
