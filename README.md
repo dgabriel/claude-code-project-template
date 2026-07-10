@@ -80,3 +80,5 @@ inventory table is in [SETUP.md](SETUP.md).
 
 MIT — see [LICENSE](LICENSE). Your generated project is yours; relicense as
 you wish.
+
+<!-- CI smoke test: verifies ci.yml runs green on a real PR. -->

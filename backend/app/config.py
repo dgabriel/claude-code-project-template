@@ -15,7 +15,10 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     # Default matches docker-compose.yml so a fresh clone works with zero config.
-    database_url: str = Field(default="postgresql+asyncpg://myapp:myapp@127.0.0.1:5432/myapp")
+    # Kept multi-line (trailing comma) so slug renames can't overflow the line limit.
+    database_url: str = Field(
+        default="postgresql+asyncpg://myapp:myapp@127.0.0.1:5432/myapp",
+    )
     secret_key: str = Field(default="")
     allowed_origins: str = Field(default="")
     environment: Literal["development", "staging", "production"] = "development"
